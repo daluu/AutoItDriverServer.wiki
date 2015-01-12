@@ -7,3 +7,9 @@ With AutoItDriverServer, it's simpler using the same WebDriver API to handle bot
 Currently AutoItDriverServer is not built for Selenium Grid support so only runs standalone mode, but in the future, perhaps with help from others, it could be Grid compatible for easier deployment in Grid for tests that involve both AutoIt and Selenium.
 
 AutoItDriverServer is the product of an initial idea I had in an old blog post: https://autumnator.wordpress.com/2011/12/22/autoit-sikuli-and-other-tools-with-selenium-grid/
+
+Alternative options for integrating Selenium with AutoIt (typically not Grid supported by default):
+
+http://www.joecolantonio.com/2014/07/02/selenium-autoit-how-to-automate-non-browser-based-functionality/
+
+http://www.toolsqa.com/selenium-webdriver/autoit-selenium-webdriver/
