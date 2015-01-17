@@ -45,7 +45,7 @@ AutoIt finds and manipulates elements/objects by several different location stra
 * Find Element By Link Text = [TEXT:value]
 * Any other unmentioned find by strategy = value passed "as is" unmodified to AutoIt
 
-For value passed "as is" unmodified to AutoIt, that means you can define the locator as a freeform expression/value and thus can use multiple or targeted location strategy match that is available to AutoIt but not to WebDriver. See [[AutoIt controls documentation|https://www.autoitscript.com/autoit3/docs/intro/controls.htm]] for examples of the multiple location strategy or alternatively "targeted" location strategy.
+For value passed "as is" unmodified to AutoIt, that means you can define the locator as a freeform expression/value and thus can use multiple or targeted location strategy match that is available to AutoIt but not to WebDriver. See [[AutoIt controls documentation|https://www.autoitscript.com/autoit3/docs/intro/controls.htm]] for examples of the multiple location strategy or alternatively "targeted" location strategy. An example "as is" value that has multiple location strategies incorporated: "[CLASS:Button; TEXT:Finish; INSTANCE:2]"
 
 **Finding single vs multiple elements**
 
@@ -66,8 +66,8 @@ WebElement methods
 * **WebElement.click()**
 * **WebElement.getText()**
 * **WebElement.clear()**
-* **WebElement.sendKeys()** - only supports plain text for now, doesn't handle modifier keys
-* **Generic send keys not for element* - only supports plain text for now, doesn't handle modifier keys
+* **WebElement.sendKeys()** - for modifier keys, send as [[AutoIt string format|https://www.autoitscript.com/autoit3/docs/functions/Send.htm]] instead of WebDriver syntax. For file uploads, see note below under section about limitations, etc.
+* **Generic send keys not for element* - for modifier keys, send as [[AutoIt string format|https://www.autoitscript.com/autoit3/docs/functions/Send.htm]] instead of WebDriver syntax
 * **WebElement.location** - returns x,y coordinates of element on desktop screen
 * **WebElement.size** - returns width & height of element
 * **WebElement.isDisplayed()** - returns indicator whether element is displayed or visible on screen or not
@@ -102,11 +102,23 @@ Mouse operations supported via JSONWireProtocol methods and Actions API:
 * mouse click
 * mouse double click
 
-# Limitations in & notes on WebDriver API implementation
+# Limitations in, deviations from, & notes on WebDriver API implementation
 
 * no find elements
 * no get window handles
-* no timeouts mapping
+* no timeouts mapping (yet)
+* no get (list of) sessions but can get specific single session by session ID
+
+* for sending special keys, modifier keys, follow the [[AutoIt format/syntax|https://www.autoitscript.com/autoit3/docs/functions/Send.htm]] (all within quoted string) as opposed to WebDriver spec. It was easier to support/implement this way.
+
+* not all AutoIt control types are mapped/accessible to WebDriver protocol. I couldn't figure out the mapping, assuming it was possible. Some examples: tree view, list view, combobox, listbox. If you have ideas on how to map between AutoIt and WebDriver JSONWireProtocol please do share.
+
+* ControlCommand - not all commands are exposed through WebDriver, not the ones that take option arguments. I couldn't figure out how to map to JSONWireProtcol. If you have ideas for this, please do share. The ones that are mapped are via getAttribute and get CSS property.
+
+* no formal multiple file upload support due to [[Selenium issue 2239|https://code.google.com/p/selenium/issues/detail?id=2239]]. Attempting to do so may yield undesirable results. You can however, [[try something like this|http://stackoverflow.com/questions/23955430/webdriverupload-multiple-files]]
+
+* Due to [[Selenium issue 2239|https://code.google.com/p/selenium/issues/detail?id=2239]], any keys (specifically) sent to an element/control that appears to be file path(s) may yield some unexpected results. (1) It may trigger a file upload behind the scenes from WebDriver client to AutoItDriverServer, where on upload completion, server will send back file path of the uploaded file for WebDriver to send to the UI, so you may see the file path is not what is originally listed in the test code, unless you have option to override/disable local file detector in our WebDriver client binding (yes in Java, no in Python). (2) Following upon (1), if the keys sent is like an array of multiple file paths like trying to upload multiple files in browser, it may yield unexpected results. Both (1) and (2) may apply even if you were not intending to do a file upload in some Windows UI since standard WebDriver clients will treat it that way. Workaround besides local file detector option is to customize a version of WebDriver client specific to AutoItDriverServer (e.g. an AutoItDriver client binding).
+
 * no proper WebDriver exceptions for elements since the mapping from desktop GUI object that's kind of more stateless for AutoIt to WebDriver is kind of tricky, you'll just get generic exceptions on failure most of the time.
 
-As AutoIt recognizable desktop GUI objects are not quite like DOM objects, and the nature of how those work and desktop application testing differs from web testing, there is no real object reference to a WebElement on locating it. So the server tracks the located element for future manipulation by encoding it's initial location strategy value that was used to find it, and returning this back to the client for future requests to manipulate the same element. The encoding is done with base 64 then URL encoding the result. This result becomes the WebElement reference ID/value. It gets decoded by the server when it receives the request to then use to lookup the element again.
+* as AutoIt recognizable desktop GUI objects are not quite like DOM objects, and the nature of how those work and desktop application testing differs from web testing, there is no real object reference to a WebElement on locating it. So the server tracks the located element for future manipulation by encoding it's initial location strategy value that was used to find it, and returning this back to the client for future requests to manipulate the same element. The encoding is done with base 64 then URL encoding the result. This result becomes the WebElement reference ID/value. It gets decoded by the server when it receives the request to then use to lookup the element again.
