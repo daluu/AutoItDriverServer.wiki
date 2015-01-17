@@ -67,7 +67,7 @@ WebElement methods
 * **WebElement.getText()**
 * **WebElement.clear()**
 * **WebElement.sendKeys()** - for modifier keys, send as [[AutoIt string format|https://www.autoitscript.com/autoit3/docs/functions/Send.htm]] instead of WebDriver syntax. For file uploads, see note below under section about limitations, etc.
-* **Generic send keys not for element* - for modifier keys, send as [[AutoIt string format|https://www.autoitscript.com/autoit3/docs/functions/Send.htm]] instead of WebDriver syntax
+* **Generic send keys not for element** - for modifier keys, send as [[AutoIt string format|https://www.autoitscript.com/autoit3/docs/functions/Send.htm]] instead of WebDriver syntax
 * **WebElement.location** - returns x,y coordinates of element on desktop screen
 * **WebElement.size** - returns width & height of element
 * **WebElement.isDisplayed()** - returns indicator whether element is displayed or visible on screen or not
