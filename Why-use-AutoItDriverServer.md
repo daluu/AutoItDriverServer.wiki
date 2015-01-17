@@ -1,6 +1,6 @@
 Some of you might think why use AutoItDriverServer, when there's already several existing solutions to integrate AutoIt with Selenium WebDriver in tests, etc.
 
-That is true, but few describe how you can deploy the test in Selenium Grid or SauceLabs. They are mostly localhost execution based examples. And to deploy it in Grid or even RemoteWebDriver with those solutions would be a bit of a pain using SSH, PSExec.exe, authentication, an XML-RPC/SOAP/web service server, or some other equivalent.
+That is true, but few describe how you can deploy the test in Selenium Grid or SauceLabs. They are mostly localhost execution based examples. And to deploy it in Grid or even RemoteWebDriver with those solutions would be a bit of a pain using winexe, PSExec.exe, telnet, SSH, an XML-RPC/SOAP/web service server, or some other equivalent.
 
 With AutoItDriverServer, it's simpler using the same WebDriver API to handle both AutoIt and Selenium in your language of choice. And simply run a server (or another server if including Selenium server JAR for Grid/RemoteWebDriver) on the target host machine (i.e. AutoItDriverServer) to be able to remotely handle AutoIt requests.
 
