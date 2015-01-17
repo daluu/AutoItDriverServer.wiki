@@ -1,6 +1,10 @@
-Some of you might think why use AutoItDriverServer, when there's already several existing solutions to integrate AutoIt with Selenium WebDriver in tests, etc.
+Some of you might think why use AutoItDriverServer, when there's already several existing solutions to integrate AutoIt with Selenium WebDriver in tests, etc.?
 
-That is true, but few describe how you can deploy the test in Selenium Grid or SauceLabs. They are mostly localhost execution based examples. And to deploy it in Grid or even RemoteWebDriver with those solutions would be a bit of a pain using winexe, PSExec.exe, telnet, SSH, an XML-RPC/SOAP/web service server, or some other equivalent.
+That is true, but:
+
+(1) the other solutions require you to write AutoIt code in native AutoIt language, then compile to executable, then execute that from Selenium test code via a shell/process execute. Or execute AutoIt tool with specified au3 script if not compiling to executable. Or you can write in your preferred language, but then you have to add in code specific to COM or DLLs when it would be nicer not to have to do so (unless you like COM, DLLs, or already use such in test code). With AutoItDriverServer, it's just using another instance of remote web driver that is linked to AutoIt instead of a browser, no dealing with COM, DLL, or executables directly within your test script/code.
+
+(2) few solutions (specifically/clearly) describe how you can deploy the test in Selenium Grid or SauceLabs. They are mostly localhost execution based examples. And to deploy it in Grid or even RemoteWebDriver with those solutions would be a bit of a pain, and you have to be creative, using [[winexe|http://sourceforge.net/projects/winexe/]], [[PSExec.exe|http://technet.microsoft.com/en-us/sysinternals/bb897553.aspx]], telnet, SSH, a custom XML-RPC/SOAP/web service server, or some other equivalent to be invoked from Selenium code. With AutoItDriverServer, it's just an/another instance of RemoteWebDriver, which is "remote" already.
 
 With AutoItDriverServer, it's simpler using the same WebDriver API to handle both AutoIt and Selenium in your language of choice. And simply run a server (or another server if including Selenium server JAR for Grid/RemoteWebDriver) on the target host machine (i.e. AutoItDriverServer) to be able to remotely handle AutoIt requests.
 
