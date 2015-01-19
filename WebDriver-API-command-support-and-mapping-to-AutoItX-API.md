@@ -57,7 +57,8 @@ Only the commands shown here are supported. Invoking any other command will retu
 
 General methods
 
-* **Execute Script** - gives you shell execute access and returns the standard output from the execution. Beware that this may block WebDriver execution until the script completes.
+* **Execute Script** - allows you to execute an AutoIt au3 script file, for things you can't handle with just the WebDriver API mapping. Beware that this may block WebDriver execution until the script completes. There are some suboptions for this feature see section below for details.
+
 * **driver.get()** - Instead of passing in a URL, pass in path to an application executable, etc. The command will then launch the specified application.
 * **driver.findElement()** - and finding multiple elements not supported
 
@@ -101,6 +102,26 @@ Mouse operations supported via JSONWireProtocol methods and Actions API:
 * right mouse click
 * mouse click
 * mouse double click
+
+Execute Script Configuration options
+
+Execute script will either execute:
+
+1. an AutoIt au3 script, with optional arguments
+2. a compiled binary of an AutoIt au3 script, with optional arguments
+
+For the first item, the server will execute script using AutoIt executable, and it's path (along with version - 32/64-bit) will depend on these settings in autoit_options.cfg file:
+
+* AutoIt64BitOSOnInstallUse32Bit=True
+* AutoIt64BitOS32BitExecutablePath
+* AutoIt64BitOS64BitExecutablePath
+* AutoIt32BitExecutablePath
+
+On Windows 32-bit, it will just use the path to AutoIt defined by AutoIt32BitExecutablePath. On Windows 64-bit, it will first check value of AutoIt64BitOSOnInstallUse32Bit. If true (default - as recommended by AutoIt during installation), it will take AutoIt64BitOS32BitExecutablePath, otherwise, it will take AutoIt64BitOS64BitExecutablePath. The paths are preset for the standard installation paths. You only need to modify if you customized the location for your install.
+
+For the 2nd item, the server by default executes for the first item, but can be configured to handle this other case by setting _AutoItScriptExecuteScriptAsCompiledBinary=True_ (default is False). In that case, server expects the script value to reference path to the compiled binary of the AutoIt script, and not the au3 script itself. And server will execute it directly rather than via AutoIt executable. Now of course, one could also take advantage of this feature to misuse it differently as in to execute any executable (not just a compiled AutoIt script), with optional arguments. However, doing so is at your own desire and risk. The intent of execute script for this server was meant only for AutoIt scripts and compiled binaries.
+
+**Future NOTE:** execute script could perhaps be enhanced to support executing (single) line of AutoIt script code like interpreter/interactively as mentioned [[here|https://www.autoitscript.com/autoit3/docs/intro/running.htm#CommandLine]]. Perhaps something to consider for future. Though I'd think few people just want to execute such a single line of AutoIt code, more likely they want to execute a script file. 
 
 # Limitations in, deviations from, & notes on WebDriver API implementation
 
