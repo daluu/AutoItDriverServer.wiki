@@ -131,6 +131,7 @@ For the 2nd item, the server by default executes for the first item, but can be 
 * no get window handles
 * no timeouts mapping (yet)
 * no get (list of) sessions but can get specific single session by session ID
+* not yet Selenium Grid compatible/enabled for connecting to a Selenium grid hub as a node
 
 * for sending special keys, modifier keys, follow the [[AutoIt format/syntax|https://www.autoitscript.com/autoit3/docs/functions/Send.htm]] (all within quoted string) as opposed to WebDriver spec. It was easier to support/implement this way.
 
