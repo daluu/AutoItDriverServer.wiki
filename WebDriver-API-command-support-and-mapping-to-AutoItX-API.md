@@ -55,6 +55,8 @@ AutoIt doesn't find or handle multiple elements specified by location strategy, 
 
 Only the commands shown here are supported. Invoking any other command will return exception. These commands interface to the AutoItX COM/DLL methods.
 
+**NOTE:** For debugging exceptions from calling any of these WebDriver methods below, in most cases, it is a failure to find the element. In most cases, for whatever exception you get, best way to debug the problem is to read this wiki post: [[Debugging tests and issues regarding AutoIt and AutoItDriverServer|Debugging-tests-and-issues-regarding-AutoIt-and-AutoItDriverServer]].
+
 General methods
 
 * **Execute Script** - allows you to execute an AutoIt au3 script file, for things you can't handle with just the WebDriver API mapping. Beware that this may block WebDriver execution until the script completes. There are some suboptions for this feature see section below for details. **NOTE:** the path to the AutoIt script file is associated to the host/machine/node that AutoIt(DriverServer) is run against, not the host/node/client that is executing the WebDriver client commands (to AutoItDriverServer). Making the wrong assumption will cause a failure executing script as it can't be found by AutoIt(DriverServer).
