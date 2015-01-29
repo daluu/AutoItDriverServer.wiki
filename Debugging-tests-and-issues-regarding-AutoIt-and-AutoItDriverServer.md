@@ -10,6 +10,8 @@ Similarly, you need to do the same with AutoIt vs AutoItDriverServer. When it fa
 
 As there are multiple ways to use and debug with AutoIt/AutoItX, I won't list examples and info here. You can do your research online for example code, etc. or try the AutoIt support forum, particularly the [[AutoIt ActiveX/COM help forum|http://www.autoitscript.com/forum/forum/14-activexcom-help-and-support-autoitx/]] if you are using AutoItX/COM and also because the AutoItDriverServer uses the AutoItX COM API internally.
 
+This AutoIt function reference is also useful when debugging AutoIt: https://www.autoitscript.com/autoit3/docs/functions.htm
+
 There are 2 options in general for debugging AutoIt, depending on your preference:
 
 * write the AutoIt code in native AutoIt script language then run it via AutoIt or compile to executable to run/deploy anywhere
