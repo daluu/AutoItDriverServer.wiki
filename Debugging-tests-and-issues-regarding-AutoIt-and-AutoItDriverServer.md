@@ -6,6 +6,6 @@ As there are multiple ways to use and debug with AutoIt/AutoItX, I won't list ex
 
 There are 2 options in general for debugging AutoIt, depending on your preference:
 
-* write the AutoIt code in native AutoIt language then run it via AutoIt or compile to executable to run/deploy anywhere
+* write the AutoIt code in native AutoIt script language then run it via AutoIt or compile to executable to run/deploy anywhere
 
 * write as AutoItX COM (or less likely C/C++ DLL) API calls using your preferred programming language (Java, .NET, Python, Ruby, node.js, Perl, PHP, VBScript, etc.). If you ask me personally, when debugging or testing this route, I prefer VBScript since it's available on all Windows computers without any extra installation or setup (.NET COM interop, .NET reg free COM, Java COM bindings, installing Java/.NET/Python/Ruby/etc.)
