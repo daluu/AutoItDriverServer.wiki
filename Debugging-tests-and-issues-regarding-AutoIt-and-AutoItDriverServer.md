@@ -12,11 +12,15 @@ As there are multiple ways to use and debug with AutoIt/AutoItX, I won't list ex
 
 This AutoIt function reference is also useful when debugging AutoIt: https://www.autoitscript.com/autoit3/docs/functions.htm
 
-There are 2 options in general for debugging AutoIt, depending on your preference:
+There are 2+ options in general for debugging AutoIt, depending on your preference:
 
 * write the AutoIt code in native AutoIt script language then run it via AutoIt or compile to executable to run/deploy anywhere
 
 * write as AutoItX COM (or less likely C/C++ DLL) API calls using your preferred programming language (Java, .NET, Python, Ruby, node.js, Perl, PHP, VBScript, etc.). If you ask me personally, when debugging or testing this route, I prefer VBScript since it's available on all Windows computers without any extra installation or setup (.NET COM interop, .NET reg free COM, Java COM bindings, installing Java/.NET/Python/Ruby/etc.)
+
+* use the [[au3int|https://code.google.com/p/au3int/]] tool to test AutoIt script code in an interactive interpreter shell instead of write/edit/run an AutoIt au3 script to test/debug.
+
+* use the "run a single line of code" feature of AutoIt as described in [[here|https://www.autoitscript.com/autoit3/docs/intro/running.htm]] to execute AutoIt script code w/o having to write/edit/run an AutoIt au3 script to test/debug.
 
 Tips on AutoIt failures/problems and possible workarounds:
 
