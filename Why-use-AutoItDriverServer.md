@@ -17,3 +17,9 @@ Alternative options for integrating Selenium with AutoIt (typically not Grid sup
 http://www.joecolantonio.com/2014/07/02/selenium-autoit-how-to-automate-non-browser-based-functionality/
 
 http://www.toolsqa.com/selenium-webdriver/autoit-selenium-webdriver/
+
+http://www.testingexcellence.com/how-to-upload-files-using-selenium-and-autoit/
+
+http://qtp-help.blogspot.com/2009/07/selenium-handle-dialogs.html
+
+http://www.testinggeek.com/selenium-tip-handling-windows
